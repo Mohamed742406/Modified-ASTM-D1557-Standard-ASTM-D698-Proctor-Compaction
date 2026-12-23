@@ -3926,8 +3926,14 @@ function buildTemplate4ReportGeneric(p, idPrefix, astmDesignation){
   correctedPts.sort((a,b)=>a.x-b.x);
 
   function findPeak(pts){ return findProctorPeak(pts); }
+  function findMaxColumnValue(pts){
+    if(!pts || pts.length===0) return null;
+    return pts.reduce((best,pt)=>pt.y>best.y?pt:best,pts[0]);
+  }
   const maxUncorrected = findPeak(uncorrectedPts);
-  const maxCorrected = hasCorrection ? findPeak(correctedPts) : maxUncorrected;
+  // The corrected MDD/OMC must come from one measured row in the corrected-density column.
+  // Do not fit a separate parabola to the corrected curve, which can create a different peak.
+  const maxCorrected = hasCorrection ? findMaxColumnValue(correctedPts) : maxUncorrected;
 
   if(uncorrectedPts.length>0){
     document.getElementById(g('-chartImg')).src = renderTemplate4ChartImage(uncorrectedPts, correctedPts, maxUncorrected, maxCorrected, Gs);
