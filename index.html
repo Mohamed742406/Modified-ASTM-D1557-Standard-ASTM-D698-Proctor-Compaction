@@ -143,11 +143,12 @@
   .rep-box .rep-row .rep-value { flex:1; word-break:break-word; }
   .rep-box.results .rep-box-body { background:var(--lightgreen); }
   .rep-col-span2 { grid-row: span 2; }
-  .rep-table { width:100%; border-collapse:collapse; font-size:8.5px; margin-bottom:6px; }
+  .rep-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:8.5px; margin-bottom:6px; font-variant-numeric:tabular-nums; }
   .rep-table caption {
     background:var(--navy); color:#fff; padding:3px 0; font-weight:bold; font-size:9px; caption-side:top;
   }
-  .rep-table th, .rep-table td { border:1px solid var(--border); padding:2px 3px; text-align:center; }
+  .rep-table th, .rep-table td { border:1px solid var(--border); padding:2px 3px; text-align:center; vertical-align:middle; overflow-wrap:break-word; }
+  .rep-table th:first-child, .rep-table td:first-child { width:8%; }
   .rep-table thead th { background:var(--thead); color:var(--navy); }
   .rep-table tbody tr:nth-child(even) { background:var(--zebra); }
   .rep-chart-row { display:flex; gap:14px; align-items:center; justify-content:center; overflow:hidden; }
@@ -184,6 +185,7 @@
     border-bottom:36px solid #9aa5b1; border-left:110px solid transparent; z-index:0; opacity:0.6;
   }
   .t2-header { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid var(--navy); padding-bottom:6px; margin-bottom:6px; }
+  .t2-header > div:first-child { padding-left:74px; }
   .t2-header h1 { margin:0 0 0 10px; font-size:20px; font-weight:900; color:#111; letter-spacing:0.3px; }
   .t2-header h2 { margin:1px 0 0 10px; font-size:11px; color:var(--blue); font-weight:bold; }
   .t2-headerbox { border:1px solid var(--border); border-radius:4px; font-size:8.5px; padding:4px 8px; min-width:190px; }
@@ -199,9 +201,10 @@
   .t2-row .t2-value { flex:1; word-break:break-word; }
   .t2-personnel { display:flex; justify-content:space-around; font-size:9px; }
   .t2-personnel b { color:var(--navy); }
-  .t2-table { width:100%; border-collapse:collapse; font-size:8px; margin-bottom:6px; }
+  .t2-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:8px; margin-bottom:6px; font-variant-numeric:tabular-nums; }
   .t2-table caption { background:var(--navy); color:#fff; padding:3px 0; font-weight:bold; font-size:9px; caption-side:top; text-transform:uppercase; }
-  .t2-table th, .t2-table td { border:1px solid var(--border); padding:2px 3px; text-align:center; }
+  .t2-table th, .t2-table td { border:1px solid var(--border); padding:2px 3px; text-align:center; vertical-align:middle; overflow-wrap:break-word; }
+  .t2-table th:first-child, .t2-table td:first-child { width:7%; }
   .t2-table thead th { background:var(--thead); color:var(--navy); }
   .t2-table tbody tr:nth-child(even) { background:var(--zebra); }
   .t2-table .pass { color:#1b7a1b; font-weight:bold; }
@@ -256,8 +259,9 @@
   .t3-chart-card img { width:100%; max-height:250px; object-fit:contain; }
   .t3-tablewrap { border:1px solid #e7ebf1; border-radius:10px; overflow:hidden; margin:0 18px 10px; box-shadow:0 2px 6px rgba(0,0,0,.05); }
   .t3-tablewrap .t3-tabletitle { background:linear-gradient(135deg,#155b74,#159e87); color:#fff; font-weight:900; font-size:9.5px; padding:5px 10px; text-transform:uppercase; letter-spacing:.3px; }
-  .t3-table { width:100%; border-collapse:collapse; font-size:8.3px; }
-  .t3-table th, .t3-table td { padding:3px 4px; text-align:center; border-bottom:1px solid #eef1f5; }
+  .t3-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:8.3px; font-variant-numeric:tabular-nums; }
+  .t3-table th, .t3-table td { padding:3px 4px; text-align:center; vertical-align:middle; border-bottom:1px solid #eef1f5; overflow-wrap:break-word; }
+  .t3-table th:first-child, .t3-table td:first-child { width:7%; }
   .t3-table thead th { background:#f0f7f6; color:#0f2c54; font-weight:bold; }
   .t3-table tbody tr:nth-child(even) { background:#fafcfd; }
   .t3-footer { display:flex; justify-content:space-between; gap:8px; padding:10px 18px 14px; border-top:1px solid #eef1f5; font-size:8.5px; }
@@ -277,20 +281,28 @@
   .t4-legend { font-size:8.5px; text-align:center; margin-top:3px; }
   .t4-spec { font-size:9px; border:1px solid #000; padding:6px 8px; }
   .t4-spec .t4-hdr { font-weight:900; font-size:10px; margin-bottom:3px; }
-  .t4-spec .t4-line { display:flex; justify-content:space-between; border-bottom:1px dotted #999; padding:1.5px 0; gap:6px; }
-  .t4-spec .t4-line b { font-weight:bold; white-space:nowrap; }
-  .t4-spec .t4-line span.val { text-align:right; }
+  .t4-spec .t4-line { display:grid; grid-template-columns:minmax(0,1fr) 6px minmax(0,1fr); align-items:start; border-bottom:1px dotted #999; padding:2px 0; column-gap:3px; }
+  .t4-spec .t4-line::before { content:':'; grid-column:2; grid-row:1; text-align:center; }
+  .t4-spec .t4-line b { grid-column:1; grid-row:1; font-weight:bold; white-space:normal; overflow-wrap:break-word; }
+  .t4-spec .t4-line span.val { grid-column:3; grid-row:1; min-width:0; text-align:left; overflow-wrap:anywhere; }
   .t4-spec .t4-sub { display:flex; gap:14px; }
   .t4-datatitle { text-align:center; font-weight:900; font-size:10.5px; margin:6px 0 3px; text-decoration:underline; }
-  .t4-table { width:100%; border-collapse:collapse; font-size:9px; font-family:'Courier New',monospace; margin-bottom:8px; }
-  .t4-table th, .t4-table td { border:1px solid #000; padding:2px 4px; text-align:center; }
-  .t4-table th:first-child, .t4-table td:first-child { text-align:right; font-family:'Times New Roman',serif; font-weight:bold; }
+  .t4-table { width:100%; table-layout:fixed; border-collapse:collapse; font-size:11px; font-family:'Courier New',monospace; font-variant-numeric:tabular-nums; margin-bottom:8px; }
+  .t4-table th, .t4-table td { border:1px solid #000; padding:6px 6px; text-align:center; vertical-align:middle; }
+  .t4-table th:first-child, .t4-table td:first-child { width:25%; text-align:left; padding-left:9px; white-space:nowrap; font-family:'Times New Roman',serif; font-weight:bold; }
+  .report-decimal { display:inline-grid; grid-template-columns:auto .62em auto; align-items:center; white-space:nowrap; font-variant-numeric:tabular-nums; vertical-align:middle; }
+  .report-decimal-whole { text-align:right; }
+  .report-decimal-point { width:.62em; text-align:center; }
+  .report-decimal-fraction { text-align:left; }
   .t4-footer { display:grid; grid-template-columns:1.1fr 1fr 1.2fr; border:1px solid #000; margin-bottom:6px; }
   .t4-footer > div { padding:5px 8px; border-left:1px solid #000; font-size:9.5px; }
   .t4-footer > div:first-child { border-left:none; }
   .t4-footer .t4-fhdr { font-weight:900; text-align:center; border-bottom:1px solid #000; margin:-5px -8px 4px; padding:3px; font-size:9px; }
-  .t4-bottombar { display:flex; gap:14px; border:1px solid #000; border-top:none; padding:4px 8px; font-size:9.5px; }
-  .t4-bottombar b { font-weight:bold; }
+  .t4-bottombar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; border:1px solid #000; border-top:none; padding:4px 8px; font-size:9.5px; }
+  .t4-bottombar > div { display:grid; grid-template-columns:minmax(0,45%) 6px minmax(0,1fr); align-items:start; column-gap:2px; min-width:0; }
+  .t4-bottombar b { grid-column:1; font-weight:bold; white-space:nowrap; }
+  .t4-bottombar b::after { content:':'; }
+  .t4-bottombar span { grid-column:3; min-width:0; overflow-wrap:anywhere; }
   /* ===== سجل العينات (Sample Log) ===== */
   .log-hint{background:#eef3ff;border:1px solid #c9d6f5;border-radius:8px;padding:8px 10px;font-size:11.5px;color:#1a3a6b;margin-bottom:10px;line-height:1.7}
   .log-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
@@ -389,6 +401,35 @@
     .t2-personnel{flex-wrap:wrap;gap:8px}
   }
   @media print{ .rep-tw{overflow:visible!important} }
+
+  /* Fill the printable A4 height without stretching a report into a second page. */
+  @media print {
+    body.report-mode .report-page > .rep-grid { margin-bottom:4px; }
+    body.report-mode .report-page > .rep-table { margin-bottom:16px; }
+    body.report-mode .report-page > .rep-box { margin-bottom:6px !important; }
+    body.report-mode .report-page .rep-notes { margin-bottom:8px; }
+    body.report-mode .report-page .rep-sign { margin-top:0; }
+    body.report-mode .t3-tablewrap { margin-bottom:14px; }
+    body.report-mode .rep-chart-row img { max-height:270px; }
+    body.report-mode .t2-chart-box img { max-height:230px; }
+    body.report-mode .t3-chart-card img { max-height:300px; }
+    body.report-mode .t3-card { padding-top:10px; padding-bottom:10px; }
+    body.report-mode .t4-page {
+      height:281mm; min-height:281mm; display:flex; flex-direction:column; justify-content:space-between; gap:3mm;
+    }
+    body.report-mode .t4-toprow {
+      flex:0 1 auto; min-height:119mm; margin-bottom:0; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+    }
+    body.report-mode .t4-datatitle { margin:0.7mm 0 1.3mm; }
+    body.report-mode .t4-footer { margin:3mm 0 0; }
+    body.report-mode .t4-bottombar { margin-top:3mm; }
+    body.report-mode .t4-toprow > div:first-child,
+    body.report-mode .t4-toprow > div:last-child { min-width:0; }
+    body.report-mode .t4-chartbox img { width:100%; height:auto; max-height:112mm; object-fit:contain; }
+    body.report-mode .t4-spec .t4-line { padding:2px 0; }
+    body.report-mode .t4-table { flex:none; margin-bottom:0; }
+    body.report-mode .t4-table th, body.report-mode .t4-table td { padding-top:6px; padding-bottom:6px; }
+  }
 </style>
 </head>
 <body>
@@ -1919,6 +1960,7 @@
 
     <div class="t4-datatitle">TESTING DATA</div>
     <table class="t4-table">
+      <colgroup><col style="width:25%"><col span="5" style="width:15%"></colgroup>
       <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
       <tbody id="rt4-testingDataBody"></tbody>
     </table>
@@ -1940,10 +1982,10 @@
     </div>
 
     <div class="t4-bottombar">
-      <div><b>Project No.</b> <span id="rt4-projectNo"></span></div>
-      <div><b>Client:</b> <span id="rt4-client"></span></div>
-      <div><b>Project:</b> <span id="rt4-project"></span></div>
-      <div><b>Contract:</b> <span id="rt4-contract"></span></div>
+      <div><b>Project No.</b><span id="rt4-projectNo"></span></div>
+      <div><b>Client</b><span id="rt4-client"></span></div>
+      <div><b>Project</b><span id="rt4-project"></span></div>
+      <div><b>Contract</b><span id="rt4-contract"></span></div>
     </div>
   </div>
 
@@ -1987,6 +2029,7 @@
 
     <div class="t4-datatitle">TESTING DATA</div>
     <table class="t4-table">
+      <colgroup><col style="width:25%"><col span="5" style="width:15%"></colgroup>
       <thead><tr><th></th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
       <tbody id="rt4698-testingDataBody"></tbody>
     </table>
@@ -2008,10 +2051,10 @@
     </div>
 
     <div class="t4-bottombar">
-      <div><b>Project No.</b> <span id="rt4698-projectNo"></span></div>
-      <div><b>Client:</b> <span id="rt4698-client"></span></div>
-      <div><b>Project:</b> <span id="rt4698-project"></span></div>
-      <div><b>Contract:</b> <span id="rt4698-contract"></span></div>
+      <div><b>Project No.</b><span id="rt4698-projectNo"></span></div>
+      <div><b>Client</b><span id="rt4698-client"></span></div>
+      <div><b>Project</b><span id="rt4698-project"></span></div>
+      <div><b>Contract</b><span id="rt4698-contract"></span></div>
     </div>
   </div>
 
@@ -3212,6 +3255,21 @@ function generateReport(p){
     else buildReport698();
   }
   wrapReportTables();
+  alignReportTableDecimals();
+}
+
+function alignReportTableDecimals(){
+  document.querySelectorAll('.rep-table tbody td, .t2-table tbody td, .t3-table tbody td, .t4-table tbody td').forEach(cell=>{
+    const value = cell.textContent.trim();
+    const match = value.match(/^([+\-]?\d[\d,]*)\.(\d+)$/);
+    if(!match) return;
+    const number = document.createElement('span'); number.className = 'report-decimal';
+    const whole = document.createElement('span'); whole.className = 'report-decimal-whole'; whole.textContent = match[1];
+    const point = document.createElement('span'); point.className = 'report-decimal-point'; point.textContent = '.';
+    const fraction = document.createElement('span'); fraction.className = 'report-decimal-fraction'; fraction.textContent = match[2];
+    number.append(whole, point, fraction);
+    cell.replaceChildren(number);
+  });
 }
 
 function closeReportT2(p){
@@ -3253,7 +3311,7 @@ function t2RoundRect(ctx,x,y,w,h,r){
 function renderTemplate2ChartImage(points, maxPt, dLabel, correctedPts){
   correctedPts = correctedPts || [];
   const tmpCanvas = document.createElement('canvas');
-  tmpCanvas.width = 900; tmpCanvas.height = 460;
+  tmpCanvas.width = 900; tmpCanvas.height = 490;
   tmpCanvas.style.position = 'fixed';
   tmpCanvas.style.left = '-9999px';
   tmpCanvas.style.top = '-9999px';
@@ -3748,7 +3806,7 @@ function buildTemplate3ReportGeneric(p, idPrefix, energyLabel){
 // labeled ZAV (saturation) line and a peak annotation, matching classic lab report software.
 function renderTemplate4ChartImage(uncorrectedPts, correctedPts, maxUncorrected, maxCorrected, Gs){
   const tmpCanvas = document.createElement('canvas');
-  tmpCanvas.width = 760; tmpCanvas.height = 420;
+  tmpCanvas.width = 760; tmpCanvas.height = 830;
   tmpCanvas.style.position = 'fixed';
   tmpCanvas.style.left = '-9999px';
   tmpCanvas.style.top = '-9999px';
@@ -3794,13 +3852,24 @@ function renderTemplate4ChartImage(uncorrectedPts, correctedPts, maxUncorrected,
     id:'t4PeakLabel',
     afterDatasetsDraw(chart){
       if(!maxCorrected) return;
-      const {ctx, scales:{x:xs,y:ys}} = chart;
+      const {ctx, scales:{x:xs,y:ys}, chartArea} = chart;
       const px = xs.getPixelForValue(maxCorrected.x), py = ys.getPixelForValue(maxCorrected.y);
+      const lines = [`MDD = ${maxCorrected.y.toFixed(3)}`, `OMC = ${maxCorrected.x.toFixed(2)}%`];
       ctx.save();
       ctx.font = 'bold 11px Georgia';
-      ctx.fillStyle = '#000';
-      ctx.textAlign = 'left';
-      ctx.fillText(`${maxCorrected.x.toFixed(1)}%, ${maxCorrected.y.toFixed(3)}`, px+6, py-8);
+      const boxW = Math.max(...lines.map(line=>ctx.measureText(line).width)) + 12;
+      const boxH = 34;
+      let boxX = px + 12;
+      if(boxX + boxW > chartArea.right - 4) boxX = px - boxW - 12;
+      boxX = Math.max(chartArea.left + 4, Math.min(boxX, chartArea.right - boxW - 4));
+      const boxY = Math.max(chartArea.top + 4, py - boxH - 8);
+      ctx.fillStyle = 'rgba(255,255,255,0.96)';
+      ctx.fillRect(boxX, boxY, boxW, boxH);
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 1;
+      ctx.strokeRect(boxX, boxY, boxW, boxH);
+      ctx.fillStyle = '#000'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(lines[0], boxX+6, boxY+10);
+      ctx.fillText(lines[1], boxX+6, boxY+24);
       ctx.restore();
     }
   };
@@ -3840,10 +3909,10 @@ function renderTemplate4ChartImage(uncorrectedPts, correctedPts, maxUncorrected,
       layout:{ padding:{ top:14, bottom:8, left:8, right:14 } },
       plugins:{ legend:{display:false} },
       scales:{
-        x:{ type:'linear', min:xAxisMin, max:xAxisMax, ticks:{stepSize:xStep, font:{size:11, family:'Georgia'}, color:'#000'},
+        x:{ type:'linear', min:xAxisMin, max:xAxisMax, ticks:{stepSize:xStep, callback:value=>Number(value).toFixed(2), font:{size:11, family:'Georgia'}, color:'#000'},
             title:{display:true, text:'Water content, %', font:{family:'Georgia', weight:'bold', size:12}, color:'#000'},
             grid:{color:'#ccc'} },
-        y:{ min:yAxisMin, max:yAxisMax, ticks:{stepSize:yStep, font:{size:11, family:'Georgia'}, color:'#000'},
+        y:{ min:yAxisMin, max:yAxisMax, ticks:{stepSize:yStep, callback:value=>Number(value).toFixed(2), font:{size:11, family:'Georgia'}, color:'#000'},
             title:{display:true, text:'Dry density, g/cm³', font:{family:'Georgia', weight:'bold', size:12}, color:'#000'},
             grid:{color:'#ccc'} }
       }
@@ -3942,9 +4011,13 @@ function buildTemplate4ReportGeneric(p, idPrefix, astmDesignation){
   }
 
   // Testing data table (row-per-field, column-per-trial, matching the classic layout)
+  const fixed = (value, places) => {
+    const parsed = num(value);
+    return parsed === null ? (value || '-') : parsed.toFixed(places);
+  };
   const fieldRows = [
-    ['WM+WS', r=>r.wmws], ['WM', r=>r.wm], ['WW+T', r=>r.wwt], ['WD+T', r=>r.wdt],
-    ['TARE', r=>r.tare], ['MOISTURE, %', r=>r.moisture], ['DRY DENSITY, '+dLabel, r=>r.dryDensity]
+    ['WM+WS', r=>fixed(r.wmws,1)], ['WM', r=>r.wm], ['WW+T', r=>r.wwt], ['WD+T', r=>r.wdt],
+    ['TARE', r=>r.tare], ['MOISTURE, %', r=>fixed(r.moisture,2)], ['DRY DENSITY, '+dLabel, r=>fixed(r.dryDensity,3)]
   ];
   let tableHtml = '';
   fieldRows.forEach(([label, getter])=>{
