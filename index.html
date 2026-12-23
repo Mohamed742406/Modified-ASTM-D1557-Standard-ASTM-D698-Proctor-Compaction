@@ -290,6 +290,104 @@
   .t4-footer .t4-fhdr { font-weight:900; text-align:center; border-bottom:1px solid #000; margin:-5px -8px 4px; padding:3px; font-size:9px; }
   .t4-bottombar { display:flex; gap:14px; border:1px solid #000; border-top:none; padding:4px 8px; font-size:9.5px; }
   .t4-bottombar b { font-weight:bold; }
+  /* ===== سجل العينات (Sample Log) ===== */
+  .log-hint{background:#eef3ff;border:1px solid #c9d6f5;border-radius:8px;padding:8px 10px;font-size:11.5px;color:#1a3a6b;margin-bottom:10px;line-height:1.7}
+  .log-toolbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .log-toolbar input[type=search]{flex:1 1 100%;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:12px;font-family:inherit;text-align:right;background:#fffdf5;color:var(--navy)}
+  .log-toolbar select{flex:1 1 auto;max-width:300px;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:12px;font-weight:bold;font-family:inherit;background:#fffdf5;color:var(--navy)}
+  .log-btnrow{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .log-primary,.log-secondary,.log-danger{border:none;border-radius:18px;cursor:pointer;font-family:inherit;font-weight:bold;font-size:11.5px;padding:8px 12px}
+  .log-primary{background:var(--blue);color:#fff}
+  .log-secondary{background:#eceff4;color:var(--navy);border:1px solid var(--border)}
+  .log-danger{background:#8b0000;color:#fff}
+  .log-primary:hover,.log-secondary:hover,.log-danger:hover{filter:brightness(1.07)}
+  .log-count{font-size:11px;font-weight:bold;color:#1b5e20;background:#e8f5e9;border-radius:14px;padding:5px 10px}
+  .log-sel{font-size:11px;font-weight:bold;color:#8b4500;background:#fff3e0;border-radius:14px;padding:5px 10px}
+  .log-toast{display:none;text-align:center;font-size:11.5px;font-weight:bold;border-radius:6px;padding:7px;margin-bottom:8px}
+  .log-table-wrap{border:1px solid var(--border2);border-radius:8px;overflow:auto;max-height:62vh;background:#fff}
+  .log-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:0;box-shadow:none;border-radius:0}
+  .log-table thead th{position:sticky;top:0;z-index:2;background:var(--thead);color:var(--navy);padding:8px 6px;font-size:10.5px;white-space:nowrap;border-bottom:1px solid var(--border2)}
+  .log-table td{padding:6px;border-bottom:1px solid #eee;text-align:center;vertical-align:middle}
+  .log-table tbody tr:nth-child(even) td{background:#f6f8fb}
+  .log-table tbody tr.log-row-sel td{background:#fff3e0}
+  .log-cell-wide{text-align:right!important;min-width:120px}
+  .log-actions{white-space:nowrap}
+  .log-ibtn{border:1px solid var(--border);background:#f7f8fa;border-radius:5px;cursor:pointer;font-size:12px;padding:3px 5px;margin:0 1px;line-height:1}
+  .log-ibtn:hover{background:#e8eefb}
+  .log-ibtn-del:hover{background:#ffebee;border-color:#e08b8b}
+  .log-pager{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:8px;font-size:11.5px;color:#555;font-weight:bold}
+  .log-pager button:disabled{opacity:.45;cursor:not-allowed}
+  .log-modal{display:none;position:fixed;inset:0;background:rgba(15,25,45,.55);z-index:1200;align-items:center;justify-content:center;padding:10px}
+  .log-modal-box{background:#fff;border-radius:10px;max-width:820px;width:100%;max-height:92vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+  .log-modal-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #eee;background:var(--navy);color:#fff;border-radius:10px 10px 0 0}
+  .log-modal-head h3{margin:0;font-size:13px}
+  .log-modal-x{background:transparent;border:none;color:#fff;font-size:18px;cursor:pointer;line-height:1}
+  .log-modal-body{padding:12px 14px}
+  .log-modal-foot{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px 14px;border-top:1px solid #eee;background:#fafafa;border-radius:0 0 10px 10px}
+  .lp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .lp-kv{width:100%;border-collapse:collapse;font-size:11.5px;box-shadow:none;margin:0}
+  .lp-kv th{background:var(--thead);color:var(--navy);text-align:right;padding:5px 7px;border:1px solid var(--border2);width:46%;font-size:10.5px}
+  .lp-kv td{background:#fff;padding:5px 7px;border:1px solid var(--border2);text-align:right;font-weight:bold}
+  .lp-badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .lp-badge{font-size:10.5px;font-weight:bold;border-radius:6px;padding:5px 9px}
+  .lp-badge.b1{background:#e3f2fd;color:#1a3a6b}
+  .lp-badge.b2{background:#e8f5e9;color:#1b5e20}
+  .lp-badge.b3{background:#fff3e0;color:#8b4500}
+  .lp-tbl{width:100%;border-collapse:collapse;font-size:11.5px;box-shadow:none;margin:0}
+  .lp-tbl th{background:var(--thead);color:var(--navy);padding:5px;font-size:10.5px}
+  .lp-tbl td{padding:4px 5px;border-bottom:1px solid #eee;text-align:center}
+  .lp-foot{font-size:10.5px;color:#777;margin-top:8px;text-align:center}
+  .log-chip{display:block;width:100%;text-align:center;font-size:11px;font-weight:bold;color:#8b4500;background:#fff3e0;border:1px dashed #e0a96d;border-radius:6px;padding:5px 8px;margin:2px 0 10px}
+  .log-chip.log-chip-on{color:#1b5e20;background:#e8f5e9;border-color:#81c784}
+  .btn.logsave{background:var(--green)}
+  /* result box: two labelled lines + a one-line note */
+  .resultbox .rb-line{display:flex;justify-content:space-between;gap:10px;padding:1px 0;font-size:12.5px}
+  .resultbox .rb-val{font-weight:bold;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+  .resultbox .rb-note{font-size:10px;opacity:.85;font-weight:normal;margin-top:3px;border-top:1px solid rgba(255,255,255,.25);padding-top:3px;line-height:1.5}
+  .rep-tw{overflow:visible}
+  /* على الكمبيوتر سجل العينات بياخد عرض أوسع من عمود الاختبار (الاختبار زي ما هو) */
+  /* على الكمبيوتر التاب بياخد عرض الشاشة (الموبايل زي ما هو) */
+  @media (min-width:900px){
+    .container{max-width:1180px;padding:0 18px}
+    .reportinfo{grid-template-columns:repeat(3,1fr)}
+    .chartwrap{max-width:760px;margin-inline:auto}
+    #panel-log{width:100%;margin-inline:0}
+  }
+  @media (max-width:700px){
+    .log-table-wrap{max-height:none;border:none;background:transparent;border-radius:0}
+    .log-table thead{display:none}
+    .log-table tbody tr{display:block;border:1px solid var(--border2);border-radius:8px;margin-bottom:8px;padding:6px 8px;background:#fff}
+    .log-table tbody tr:nth-child(even) td{background:transparent}
+    .log-table tbody td{display:flex;justify-content:space-between;align-items:center;gap:8px;border:none;padding:4px 2px;text-align:left;background:transparent!important}
+    .log-table tbody td::before{content:attr(data-l);font-size:10.5px;font-weight:bold;color:var(--blue);text-align:right}
+    .log-cell-wide{min-width:0;text-align:left!important}
+    .log-actions{justify-content:flex-start!important;padding-top:6px!important;border-top:1px dashed #e0d5c5!important;margin-top:4px}
+    .log-actions::before{content:''!important}
+    .log-ibtn{font-size:14px;padding:5px 8px}
+    .lp-grid{grid-template-columns:1fr}
+    .log-modal{padding:6px}
+    .log-modal-foot{position:sticky;bottom:0}
+    /* ---- التقرير على الموبايل: عمود واحد وكلام مقروء بدل ما يتعصر ---- */
+    .report-overlay{padding:6px}
+    .report-page,.t2-page,.t3-page,.t4-page{font-size:11.5px;padding:6px;max-width:100%}
+    .rep-grid,.t2-grid3{grid-template-columns:1fr!important}
+    .rep-header,.t2-header{flex-wrap:wrap;gap:6px}
+    .rep-header h1{font-size:14px}
+    .t2-header h1{font-size:16px}
+    .rep-headerbox,.t2-headerbox{min-width:0;width:100%}
+    .rep-tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:6px}
+    .rep-table,.t2-table,.t3-table,.t4-table{min-width:0;font-size:8.5px}
+    .rep-dense{font-size:7.5px!important}
+    .rep-dense th,.rep-dense td{padding:1px 0}
+    .rep-table th,.rep-table td{padding:1px 1px}
+    .t3-tablewrap{overflow-x:auto}
+    .rep-chart-row{flex-direction:column}
+    .rep-chart-row img{max-width:100%}
+    .rep-mdd-box{width:100%}
+    .rep-sign{flex-direction:column;gap:16px}
+    .t2-personnel{flex-wrap:wrap;gap:8px}
+  }
+  @media print{ .rep-tw{overflow:visible!important} }
 </style>
 </head>
 <body>
@@ -299,6 +397,7 @@
   <button class="tab" id="tabBtn698" onclick="showTab('698')" data-i18n="tab698">بروكتور قياسي - D698</button>
   <button class="tab" id="langToggleBtn" onclick="toggleLang()" style="background:var(--gold);">EN / AR</button>
   <button class="tab" id="themeToggleBtn" onclick="toggleTheme()" style="background:var(--green);">🎨 ثيم 2</button>
+  <button class="tab" id="tabBtnLog" onclick="showTab('log')">سجل العينات</button>
 </div>
 
 <div class="container">
@@ -682,6 +781,10 @@
   <div class="btnrow">
     <button class="btn calc" id="lockBtn1557" onclick="toggleLock('1557')">🔒 قفل البيانات المدخلة</button>
   </div>
+  <div class="btnrow">
+    <button class="btn logsave" onclick="SampleLog.save('1557')">حفظ في سجل العينات</button>
+  </div>
+  <div class="log-chip" id="logChip1557">عينة جديدة — الحفظ هيضيفها للسجل</div>
 </div>
 
 <!-- ================= PANEL: ASTM D698 (Standard Proctor) ================= -->
@@ -1062,6 +1165,85 @@
   </div>
   <div class="btnrow">
     <button class="btn calc" id="lockBtn698" onclick="toggleLock('698')">🔒 قفل البيانات المدخلة</button>
+  </div>
+  <div class="btnrow">
+    <button class="btn logsave" onclick="SampleLog.save('698')">حفظ في سجل العينات</button>
+  </div>
+  <div class="log-chip" id="logChip698">عينة جديدة — الحفظ هيضيفها للسجل</div>
+</div>
+
+<!-- ================= PANEL: SAMPLE LOG (سجل العينات) ================= -->
+<div class="panel" id="panel-log">
+  <h2 class="title">سجل العينات (Sample Log)</h2>
+  <div class="subtitle">كل عينة تتحفظ بقراءاتها ونتائجها — تفتحها تاني في أي وقت وتعدّل فيها</div>
+
+  <div class="log-hint">
+    زر «حفظ في سجل العينات» بيحفظ العينة اللي على الشاشة بكل بياناتها ونتائجها. من هنا تفتح أي عينة وتعدّلها، وتعمل عينة جديدة بنفس بيانات المشروع والقالب وتدخل الأوزان بس، وتصدّر نسخة احتياطية (JSON / Excel / CSV) وتستوردها تاني. التخزين على الجهاز نفسه (IndexedDB) ويستحمل 1000 عينة وأكتر.
+  </div>
+
+  <div class="log-toolbar">
+    <input type="search" id="log_search" placeholder="بحث بالكود أو العميل أو المشروع أو التاريخ...">
+    <select id="log_sort">
+      <option value="updated_desc">الأحدث تعديلاً</option>
+      <option value="code_asc">كود العينة (تصاعدي)</option>
+      <option value="code_desc">كود العينة (تنازلي)</option>
+      <option value="date_desc">تاريخ الاختبار (الأحدث)</option>
+      <option value="client_asc">العميل (أبجدي)</option>
+      <option value="updated_asc">الأقدم تعديلاً</option>
+    </select>
+    <span class="log-count" id="log_count">0 عينة</span>
+    <span class="log-sel" id="log_sel_info">مفيش عينة محددة</span>
+  </div>
+
+  <div class="log-btnrow">
+    <button class="log-primary" onclick="SampleLog.newSample()">عينة جديدة من المحددة</button>
+    <button class="log-secondary" onclick="SampleLog.newEmpty()">عينة جديدة فاضية</button>
+    <button class="log-secondary" onclick="SampleLog.exportJSON()">تصدير JSON</button>
+    <button class="log-secondary" onclick="SampleLog.exportExcel()">تصدير Excel</button>
+    <button class="log-secondary" onclick="SampleLog.exportCSV()">تصدير CSV</button>
+    <button class="log-secondary" onclick="document.getElementById('log_import_file').click()">استيراد نسخة</button>
+    <input type="file" id="log_import_file" accept=".json,application/json" style="display:none">
+  </div>
+
+  <div class="log-toast" id="log_toast"></div>
+
+  <div class="log-table-wrap">
+    <table class="log-table">
+      <thead><tr>
+        <th>كود العينة</th><th>التاريخ</th><th>العميل / المشروع</th><th>النوع</th>
+        <th>MDD غير مصححة</th><th>OMC %</th><th>MDD مصححة</th><th>نقاط</th><th>إجراءات</th>
+      </tr></thead>
+      <tbody id="log_tbody"></tbody>
+    </table>
+  </div>
+
+  <div class="log-pager">
+    <button class="log-secondary" id="log_prev" onclick="SampleLog.prev()">السابق</button>
+    <span id="log_pager_info">صفحة 1 من 1</span>
+    <button class="log-secondary" id="log_next" onclick="SampleLog.next()">التالي</button>
+  </div>
+</div>
+
+<div class="log-modal" id="log_preview">
+  <div class="log-modal-box">
+    <div class="log-modal-head"><h3 id="log_preview_title">معاينة العينة</h3><button class="log-modal-x" onclick="SampleLog.closePreview()">✕</button></div>
+    <div class="log-modal-body" id="log_preview_body"></div>
+    <div class="log-modal-foot" id="log_preview_actions"></div>
+  </div>
+</div>
+
+<div class="log-modal" id="log_import">
+  <div class="log-modal-box" style="max-width:460px">
+    <div class="log-modal-head"><h3>استيراد نسخة</h3><button class="log-modal-x" onclick="SampleLog.cancelImport()">✕</button></div>
+    <div class="log-modal-body">
+      <div id="log_import_info" style="font-size:12px;line-height:1.9"></div>
+      <div style="font-size:11.5px;color:#666;margin-top:8px;line-height:1.7">«دمج» يضيف عينات الملف للسجل الحالي. «استبدال» يمسح السجل الحالي كله ويحط عينات الملف.</div>
+    </div>
+    <div class="log-modal-foot">
+      <button class="log-primary" onclick="SampleLog.importMerge()">دمج مع السجل</button>
+      <button class="log-danger" onclick="SampleLog.importReplace()">استبدال السجل</button>
+      <button class="log-secondary" onclick="SampleLog.cancelImport()">إلغاء</button>
+    </div>
   </div>
 </div>
 
@@ -1969,6 +2151,41 @@ const AR_TO_EN = {
   "منحنى التشبع (100% Saturation / ZAV)": "Saturation Curve (100% Saturation / ZAV)",
   "⚠ أدخل 3 نقاط فحص على الأقل لحساب المنحنى الأمثل ونقطة الذروة بدقة": "⚠ Enter at least 3 test points to accurately compute the best-fit curve and peak point",
   "الكثافة الجافة القصوى المصححة = -- , الرطوبة المثلى المصححة = -- %": "Corrected Maximum Dry Density = -- , Corrected Optimum Moisture = -- %",
+  "سجل العينات": "Sample Log",
+  "سجل العينات (Sample Log)": "Sample Log",
+  "كل عينة تتحفظ بقراءاتها ونتائجها — تفتحها تاني في أي وقت وتعدّل فيها": "Every sample keeps its readings and results — reopen and edit it any time",
+  "بحث بالكود أو العميل أو المشروع أو التاريخ...": "Search by code, client, project or date...",
+  "الأحدث تعديلاً": "Recently updated",
+  "كود العينة (تصاعدي)": "Sample code (ascending)",
+  "كود العينة (تنازلي)": "Sample code (descending)",
+  "تاريخ الاختبار (الأحدث)": "Test date (newest)",
+  "العميل (أبجدي)": "Client (A-Z)",
+  "الأقدم تعديلاً": "Oldest updated",
+  "عينة جديدة من المحددة": "New sample from selected",
+  "عينة جديدة فاضية": "New empty sample",
+  "تصدير JSON": "Export JSON",
+  "تصدير Excel": "Export Excel",
+  "تصدير CSV": "Export CSV",
+  "استيراد نسخة": "Import backup",
+  "السابق": "Previous",
+  "التالي": "Next",
+  "كود العينة": "Sample ID",
+  "التاريخ": "Date",
+  "العميل / المشروع": "Client / Project",
+  "النوع": "Test",
+  "MDD غير مصححة": "MDD uncorrected",
+  "MDD مصححة": "MDD corrected",
+  "نقاط": "Points",
+  "إجراءات": "Actions",
+  "حفظ في سجل العينات": "Save to Sample Log",
+  "عينة جديدة — الحفظ هيضيفها للسجل": "New sample — saving adds it to the log",
+  "الكثافة الجافة القصوى (غير مصححة)": "Maximum Dry Density (uncorrected)",
+  "الرطوبة المثلى (غير مصححة)": "Optimum Moisture (uncorrected)",
+  "الكثافة الجافة القصوى (مصححة بـ D4718)": "Maximum Dry Density (D4718 corrected)",
+  "الرطوبة المثلى (مصححة بـ D4718)": "Optimum Moisture (D4718 corrected)",
+  "دي أرقام العينة كما هي قبل تصحيح الحبيبات الخشنة — الأرقام المصححة بـ ASTM D4718 في الصندوق الأخضر تحت جدول التصحيح.": "These are the sample's own values before oversize correction — the D4718 corrected values are in the green box under the correction table.",
+  "الفرق: التصحيح بيحوّل الكثافة المقاسة على الجزء الناعم بس لكثافة التربة الكلية بعد ما الحبيبات الخشنة (Pc) ترجع لها — ASTM D4718.": "The difference: the correction converts the density measured on the fine fraction only into the density of the whole soil once the oversize particles (Pc) are put back — ASTM D4718.",
+  "املا Pc و Gm و ωc فوق لو فيه حبيبات خشنة محجوزة على المنخل.": "Enter Pc, Gm and ωc above if oversize particles were retained on the sieve.",
 };
 
 let currentLang = 'ar';
@@ -1995,6 +2212,9 @@ function toggleLang(){
   applyLangToRoot(document.querySelector('.topbar'), currentLang);
   applyLangToRoot(document.getElementById('panel-1557'), currentLang);
   applyLangToRoot(document.getElementById('panel-698'), currentLang);
+  const logPanelEl = document.getElementById('panel-log');
+  if(logPanelEl) applyLangToRoot(logPanelEl, currentLang);
+  if(window.SampleLog){ SampleLog.render(); SampleLog.refreshChip(); }
   applyLangToRoot(document.querySelector('.footer-brand'), currentLang);
   document.body.style.direction = (currentLang==='ar') ? 'rtl' : 'ltr';
   const container = document.querySelector('.container');
@@ -2050,10 +2270,16 @@ const CHART_THEMES = {
 };
 
 function showTab(p){
+  const isLog = (p==='log');
   document.getElementById('panel-1557').classList.toggle('active', p==='1557');
   document.getElementById('panel-698').classList.toggle('active', p==='698');
+  const logPanel = document.getElementById('panel-log');
+  if(logPanel) logPanel.classList.toggle('active', isLog);
   document.getElementById('tabBtn1557').classList.toggle('active', p==='1557');
   document.getElementById('tabBtn698').classList.toggle('active', p==='698');
+  const logBtn = document.getElementById('tabBtnLog');
+  if(logBtn) logBtn.classList.toggle('active', isLog);
+  if(isLog && window.SampleLog) SampleLog.render();
 }
 
 function num(v){ v = parseFloat(v); return isNaN(v) ? null : v; }
@@ -2247,6 +2473,28 @@ function niceStep(range, targetTicks){
   return step*mag;
 }
 
+// Only the peak of each curve is labelled (plus the end points when there are few points),
+// so the values on the chart never pile up on top of each other - especially on a phone.
+// The report copies the live chart canvas, so make sure the chart has actually been
+// drawn first - a chart that is still animating (or was just re-created) exports as a
+// blank white PNG, which is why the curve used to disappear in the printed PDF.
+function forceChartRender(p){
+  try{
+    if(charts[p]){ charts[p].resize(); charts[p].update('none'); charts[p].render(); }
+  }catch(e){ console.warn('chart render', e); }
+}
+
+function proctorLabelDisplay(ctx){
+  const data = ctx.dataset.data || [];
+  if(!data.length) return false;
+  let iMax = 0;
+  data.forEach((d,i)=>{ if(d.y > data[iMax].y) iMax = i; });
+  if(ctx.dataIndex === iMax) return true;
+  const narrow = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
+  if(narrow) return false;
+  return data.length <= 4 && (ctx.dataIndex === 0 || ctx.dataIndex === data.length - 1);
+}
+
 function updateChart(points, p){
   const ctx = document.getElementById('proctorChart'+p).getContext('2d');
 
@@ -2256,7 +2504,9 @@ function updateChart(points, p){
     lastMaxPt[p] = null;
     const cle = document.getElementById('correctedLegend'+p);
     if(cle) cle.style.display = 'none';
-    document.getElementById('resultBox'+p).textContent = 'max dry density = --  ,  OMC = -- %';
+    document.getElementById('resultBox'+p).innerHTML =
+    '<div class="rb-line"><span class="rb-lbl">الكثافة الجافة القصوى (غير مصححة)</span><span class="rb-val">--</span></div>' +
+    '<div class="rb-line"><span class="rb-lbl">الرطوبة المثلى (غير مصححة)</span><span class="rb-val">-- %</span></div>';
     document.getElementById('fitWarning'+p).style.display = 'none';
     updateD4718Correction(null, p);
     return;
@@ -2344,7 +2594,7 @@ function updateChart(points, p){
       pointBackgroundColor:theme.pointFill, pointBorderColor:theme.pointBorder, pointBorderWidth:2.5,
       order:1,
       datalabels:{
-        display:true,
+        display: proctorLabelDisplay,
         align:'top',
         anchor:'end',
         offset:8,
@@ -2369,10 +2619,10 @@ function updateChart(points, p){
       pointBackgroundColor:theme.corrected, pointBorderColor:theme.chartBg, pointBorderWidth:1.5,
       order:0,
       datalabels:{
-        display:true,
-        align:'bottom',
-        anchor:'start',
-        offset:8,
+        display: proctorLabelDisplay,
+        align:'right',
+        anchor:'center',
+        offset:10,
         clamp:true,
         color:theme.corrected,
         font:{ weight:'bold', size:10 },
@@ -2451,6 +2701,7 @@ function updateChart(points, p){
     plugins:[chartBgPlugin, ChartDataLabels, crosshairPlugin],
     options:{
       responsive:true,
+      animation:false,
       devicePixelRatio: 2.5,
       layout:{ padding:{ top:26, bottom:12, left:10, right:16 } },
       plugins:{
@@ -2477,9 +2728,14 @@ function updateChart(points, p){
 
   const resultBox = document.getElementById('resultBox'+p);
   if(maxPt){
-    resultBox.textContent = `max dry density = ${maxPt.y.toFixed(3)} ${densityUnitLabel(p)}  ,  OMC = ${maxPt.x.toFixed(2)} %`;
+    resultBox.innerHTML =
+      '<div class="rb-line"><span class="rb-lbl">الكثافة الجافة القصوى (غير مصححة)</span><span class="rb-val">' + maxPt.y.toFixed(3) + ' ' + densityUnitLabel(p) + '</span></div>' +
+      '<div class="rb-line"><span class="rb-lbl">الرطوبة المثلى (غير مصححة)</span><span class="rb-val">' + maxPt.x.toFixed(2) + ' %</span></div>' +
+      '<div class="rb-note">دي أرقام العينة كما هي قبل تصحيح الحبيبات الخشنة — الأرقام المصححة بـ ASTM D4718 في الصندوق الأخضر تحت جدول التصحيح.</div>';
   } else {
-    resultBox.textContent = 'max dry density = --  ,  OMC = -- %';
+    resultBox.innerHTML =
+      '<div class="rb-line"><span class="rb-lbl">الكثافة الجافة القصوى (غير مصححة)</span><span class="rb-val">--</span></div>' +
+      '<div class="rb-line"><span class="rb-lbl">الرطوبة المثلى (غير مصححة)</span><span class="rb-val">-- %</span></div>';
   }
   document.getElementById('fitWarning'+p).style.display = (points.length>0 && points.length<3) ? 'block' : 'none';
 
@@ -2549,7 +2805,10 @@ function updateD4718Correction(maxPt, p){
   }
 
   if(!maxPt || Pc===null || Gm===null || wc===null || Pc<0 || Pc>=100 || Gm<=0){
-    box.textContent = 'الكثافة الجافة القصوى المصححة = --  ,  الرطوبة المثلى المصححة = -- %';
+    box.innerHTML =
+      '<div class="rb-line"><span class="rb-lbl">الكثافة الجافة القصوى (مصححة بـ D4718)</span><span class="rb-val">--</span></div>' +
+      '<div class="rb-line"><span class="rb-lbl">الرطوبة المثلى (مصححة بـ D4718)</span><span class="rb-val">-- %</span></div>' +
+      '<div class="rb-note">املا Pc و Gm و ωc فوق لو فيه حبيبات خشنة محجوزة على المنخل.</div>';
     return;
   }
 
@@ -2563,7 +2822,10 @@ function updateD4718Correction(maxPt, p){
   const gammaD_display = gammaD_gcm3 * df;
   const omegaD = ( Pc*wc + Pf*omega_f ) / 100;
 
-  box.textContent = `الكثافة الجافة القصوى المصححة = ${gammaD_display.toFixed(3)} ${dLabel}  ,  الرطوبة المثلى المصححة = ${omegaD.toFixed(2)} %`;
+  box.innerHTML =
+    '<div class="rb-line"><span class="rb-lbl">الكثافة الجافة القصوى (مصححة بـ D4718)</span><span class="rb-val">' + gammaD_display.toFixed(3) + ' ' + dLabel + '</span></div>' +
+    '<div class="rb-line"><span class="rb-lbl">الرطوبة المثلى (مصححة بـ D4718)</span><span class="rb-val">' + omegaD.toFixed(2) + ' %</span></div>' +
+    '<div class="rb-note">الفرق: التصحيح بيحوّل الكثافة المقاسة على الجزء الناعم بس لكثافة التربة الكلية بعد ما الحبيبات الخشنة (Pc) ترجع لها — ASTM D4718.</div>';
 }
 
 function resetAll(p){
@@ -2585,8 +2847,13 @@ function resetAll(p){
   document.getElementById('methodWarning'+p).style.display = 'none';
   document.getElementById('canTable'+p).querySelectorAll('.calc').forEach(c=>c.textContent='-');
   document.getElementById('deterTable'+p).querySelectorAll('.calc').forEach(c=>c.textContent='-');
-  document.getElementById('resultBox'+p).textContent = 'max dry density = --  ,  OMC = -- %';
-  document.getElementById('resultBoxCorrected'+p).textContent = 'الكثافة الجافة القصوى المصححة = --  ,  الرطوبة المثلى المصححة = -- %';
+  document.getElementById('resultBox'+p).innerHTML =
+    '<div class="rb-line"><span class="rb-lbl">الكثافة الجافة القصوى (غير مصححة)</span><span class="rb-val">--</span></div>' +
+    '<div class="rb-line"><span class="rb-lbl">الرطوبة المثلى (غير مصححة)</span><span class="rb-val">-- %</span></div>';
+  document.getElementById('resultBoxCorrected'+p).innerHTML =
+    '<div class="rb-line"><span class="rb-lbl">الكثافة الجافة القصوى (مصححة بـ D4718)</span><span class="rb-val">--</span></div>' +
+    '<div class="rb-line"><span class="rb-lbl">الرطوبة المثلى (مصححة بـ D4718)</span><span class="rb-val">-- %</span></div>' +
+    '<div class="rb-note">املا Pc و Gm و ωc فوق لو فيه حبيبات خشنة محجوزة على المنخل.</div>';
   document.getElementById('fitWarning'+p).style.display = 'none';
   applyUnitLabels(p);
   if(charts[p]){ charts[p].destroy(); charts[p] = null; }
@@ -2865,7 +3132,8 @@ function buildReportGeneric(p, idPrefix, testMethodLabel, energyLabel){
   }
   document.getElementById(g('-compactionTableBody')).innerHTML = compactionBodyRows.join('');
 
-  // Snapshot of the live Proctor curve chart
+  // Snapshot of the live Proctor curve chart (rendered first - see forceChartRender)
+  forceChartRender(p);
   const canvas = document.getElementById('proctorChart'+p);
   try{
     document.getElementById(g('-chartImg')).src = canvas.toDataURL('image/png');
@@ -2902,6 +3170,16 @@ function closeReport698(){
   document.body.classList.remove('report-mode');
 }
 
+function wrapReportTables(){
+  document.querySelectorAll('.rep-table, .t2-table, .t3-table, .t4-table').forEach(t=>{
+    const cols = t.querySelectorAll('thead tr:first-child th, thead tr:first-child td').length;
+    if(cols > 7) t.classList.add('rep-dense');   /* جداول كتيرة الأعمدة على الموبايل */
+    if(t.parentElement && t.parentElement.classList.contains('rep-tw')) return;
+    const w = document.createElement('div'); w.className = 'rep-tw';
+    t.parentNode.insertBefore(w, t); w.appendChild(t);
+  });
+}
+
 function generateReport(p){
   const tmpl = getVal('reportTemplate'+p) || 'classic';
   if(tmpl === 'template2'){
@@ -2917,6 +3195,7 @@ function generateReport(p){
     if(p==='1557') buildReport1557();
     else buildReport698();
   }
+  wrapReportTables();
 }
 
 function closeReportT2(p){
@@ -3384,7 +3663,7 @@ function buildTemplate3ReportGeneric(p, idPrefix, energyLabel){
 
   // Chart: reuse the live canvas snapshot (keeps the user's chosen style/theme)
   try{
-    document.getElementById(g('-chartImg')).src = document.getElementById('proctorChart'+p).toDataURL('image/png');
+    document.getElementById(g('-chartImg')).src = (forceChartRender(p), document.getElementById('proctorChart'+p).toDataURL('image/png'));
   } catch(e){
     document.getElementById(g('-chartImg')).removeAttribute('src');
   }
@@ -4103,6 +4382,598 @@ window.addEventListener('scroll', function(){
 });
 
 window.onload = function(){ calcAll('1557'); calcAll('698'); };
+</script>
+<script>
+/* ============================================================
+   سجل العينات — SAMPLE LOG  (Proctor D1557 / D698 platform)
+   IndexedDB with localStorage fallback, 1000+ samples
+   ============================================================ */
+(function () {
+'use strict';
+
+const DB_NAME = 'proctor_sample_log', DB_VER = 1, STORE = 'samples';
+const LS_KEY = 'proctor_sample_log_v1';
+const PAGE_SIZE = 50;
+
+let _db = null, _lsMode = false;
+let _cache = [], _filtered = [];
+let _page = 1;
+let _currentId = null, _selectedId = null;
+let _sort = 'updated_desc', _q = '';
+
+const $ = id => document.getElementById(id);
+const val = id => { const e = $(id); return e ? (e.value || '').trim() : ''; };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const pad = n => String(n).padStart(2, '0');
+function stamp(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function stampFull(d) { d = d || new Date(); return stamp(d) + '_' + pad(d.getHours()) + pad(d.getMinutes()); }
+function uid() { return 'ps_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7); }
+function testLabel(t) { return (t === '698') ? 'D698' : 'D1557'; }
+function L(ar, en) { return (typeof currentLang !== 'undefined' && currentLang === 'en') ? en : ar; }
+
+function toast(msg, ok) {
+  const t = $('log_toast'); if (!t) return;
+  t.textContent = msg;
+  t.style.display = 'block';
+  t.style.background = ok === false ? '#ffebee' : '#e8f5e9';
+  t.style.color = ok === false ? '#c62828' : '#1b5e20';
+  clearTimeout(t._t);
+  t._t = setTimeout(() => { t.style.display = 'none'; }, 4000);
+}
+
+/* ---------- storage ---------- */
+function dbOpen() {
+  return new Promise(resolve => {
+    if (!window.indexedDB) { _lsMode = true; return resolve(null); }
+    let req;
+    try { req = indexedDB.open(DB_NAME, DB_VER); } catch (e) { _lsMode = true; return resolve(null); }
+    req.onupgradeneeded = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains(STORE)) {
+        const st = db.createObjectStore(STORE, { keyPath: 'id' });
+        st.createIndex('updatedAt', 'updatedAt');
+      }
+    };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = () => { _lsMode = true; resolve(null); };
+  });
+}
+function lsAll() {
+  try { const raw = localStorage.getItem(LS_KEY); return raw ? JSON.parse(raw) : []; } catch (e) { return []; }
+}
+function lsWrite(list) {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(list)); return true; }
+  catch (e) { toast('مساحة التخزين المحلي امتلأت — صدّر نسخة JSON واحذف عينات قديمة', false); return false; }
+}
+function dbAll() {
+  if (_lsMode || !_db) return Promise.resolve(lsAll());
+  return new Promise(resolve => {
+    const rq = _db.transaction(STORE, 'readonly').objectStore(STORE).getAll();
+    rq.onsuccess = () => resolve(rq.result || []);
+    rq.onerror = () => resolve(lsAll());
+  });
+}
+function dbPut(rec) {
+  if (_lsMode || !_db) {
+    const all = lsAll().filter(r => r.id !== rec.id); all.push(rec); return Promise.resolve(lsWrite(all));
+  }
+  return new Promise(resolve => {
+    const tx = _db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).put(rec);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => { _lsMode = true; const all = lsAll().filter(r => r.id !== rec.id); all.push(rec); resolve(lsWrite(all)); };
+  });
+}
+function dbPutMany(list) {
+  if (_lsMode || !_db) {
+    const map = {}; lsAll().forEach(r => { map[r.id] = r; });
+    list.forEach(r => { map[r.id] = r; });
+    return Promise.resolve(lsWrite(Object.keys(map).map(k => map[k])));
+  }
+  return new Promise(resolve => {
+    const tx = _db.transaction(STORE, 'readwrite');
+    const st = tx.objectStore(STORE);
+    list.forEach(r => st.put(r));
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+function dbDelete(id) {
+  if (_lsMode || !_db) return Promise.resolve(lsWrite(lsAll().filter(r => r.id !== id)));
+  return new Promise(resolve => {
+    const tx = _db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).delete(id);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+function dbClear() {
+  if (_lsMode || !_db) return Promise.resolve(lsWrite([]));
+  return new Promise(resolve => {
+    const tx = _db.transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).clear();
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => resolve(false);
+  });
+}
+
+/* ---------- capture the form ---------- */
+const CLASS_GROUPS = ['w1', 'w2', 'w3', 'm2'];   /* reading inputs have no id - they are picked by class */
+
+function capturePanel(p) {
+  const panel = $('panel-' + p), o = {};
+  if (!panel) return o;
+  panel.querySelectorAll('input,select,textarea').forEach(el => {
+    if (!el.id) return;
+    if (el.type === 'checkbox' || el.type === 'radio') o[el.id] = !!el.checked;
+    else o[el.id] = el.value;
+  });
+  CLASS_GROUPS.forEach(c => { o['__cls_' + c] = [...panel.querySelectorAll('.' + c)].map(e => e.value); });
+  return o;
+}
+
+function applyPanelInputs(p, inp) {
+  const panel = $('panel-' + p);
+  if (!panel || !inp) return;
+  Object.keys(inp).forEach(id => {
+    if (id.indexOf('__cls_') === 0) return;
+    const el = $(id); if (!el) return;
+    if (el.type === 'checkbox' || el.type === 'radio') el.checked = !!inp[id]; else el.value = inp[id];
+  });
+  CLASS_GROUPS.forEach(c => {
+    const arr = inp['__cls_' + c];
+    if (!Array.isArray(arr)) return;
+    panel.querySelectorAll('.' + c).forEach((el, i) => { el.value = (arr[i] == null) ? '' : arr[i]; });
+  });
+}
+function captureMeta(p) {
+  return {
+    test: p, code: val('sampleNo' + p), reportNo: val('reportNo' + p),
+    project: val('projectName' + p), contract: val('contractNo' + p),
+    client: val('clientName' + p), consultant: val('consultantName' + p), contractor: val('contractorName' + p),
+    site: val('projectLocation' + p), borehole: val('boreholeNo' + p), soil: val('soilDescription' + p),
+    sampleDate: val('dateReceived' + p), testDate: val('testDate' + p), technician: val('techName' + p),
+    weather: val('weather' + p), ambientTemp: val('ambientTemp' + p), humidity: val('relativeHumidity' + p),
+    method: val('compactionMethod' + p), sieve: val('sieveUsed' + p),
+    classification: val('soilClassification' + p), moldVol: val('moldVol' + p), moldMass: val('moldEmptyWeight' + p)
+  };
+}
+
+/* ---------- results snapshot (read off the screen after calcAll) ---------- */
+function resultsSnapshot(p) {
+  const mp = (typeof lastMaxPt !== 'undefined') ? lastMaxPt[p] : null;
+  const rp = (typeof getReportPeak === 'function') ? getReportPeak(p) : null;
+  const unit = (typeof densityUnitLabel === 'function') ? densityUnitLabel(p) : 'g/cm³';
+  const deter = $('deterTable' + p), can = $('canTable' + p);
+  const moist = [...can.querySelectorAll('.moist')].map(e => e.textContent.trim());
+  const wet = [...deter.querySelectorAll('.wetd')].map(e => e.textContent.trim());
+  const dry = [...deter.querySelectorAll('.dryd')].map(e => e.textContent.trim());
+  const points = [];
+  for (let i = 0; i < dry.length; i++) {
+    const x = parseFloat(moist[i]), y = parseFloat(dry[i]);
+    if (!isNaN(x) && !isNaN(y)) points.push({ x: x, y: y });
+  }
+  points.sort((a, b) => a.x - b.x);
+  const hasCorr = !!(mp && rp && (Math.abs(rp.y - mp.y) > 1e-9 || Math.abs(rp.x - mp.x) > 1e-9));
+  return {
+    mddU: mp ? +mp.y.toFixed(3) : null, omcU: mp ? +mp.x.toFixed(2) : null,
+    mddC: hasCorr ? +rp.y.toFixed(3) : null, omcC: hasCorr ? +rp.x.toFixed(2) : null,
+    unit: unit, nPoints: points.length, points: points,
+    rows: dry.map((d, i) => ({ trial: i + 1, moist: moist[i], wet: wet[i], dry: d }))
+  };
+}
+
+/* ---------- records ---------- */
+function nextCode() {
+  let max = 0;
+  _cache.forEach(r => {
+    const m = /^S-?(\d+)$/i.exec(String(r.code || '').trim());
+    if (m) max = Math.max(max, parseInt(m[1], 10));
+  });
+  return 'S-' + String(max + 1).padStart(3, '0');
+}
+function sortCache() {
+  const cmp = {
+    updated_desc: (a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')),
+    updated_asc: (a, b) => String(a.updatedAt || '').localeCompare(String(b.updatedAt || '')),
+    code_asc: (a, b) => String(a.code || '').localeCompare(String(b.code || ''), 'en', { numeric: true }),
+    code_desc: (a, b) => String(b.code || '').localeCompare(String(a.code || ''), 'en', { numeric: true }),
+    client_asc: (a, b) => String((a.meta || {}).client || '').localeCompare(String((b.meta || {}).client || ''), 'ar'),
+    date_desc: (a, b) => String((b.meta || {}).testDate || '').localeCompare(String((a.meta || {}).testDate || ''))
+  }[_sort] || ((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+  _cache.sort(cmp);
+}
+function haystack(r) {
+  if (r._s) return r._s;
+  const m = r.meta || {}, res = r.results || {};
+  r._s = [r.code, m.client, m.project, m.site, m.technician, m.testDate, m.sampleDate,
+    testLabel(r.test), m.method, res.mddU, res.omcU].join(' ').toLowerCase();
+  return r._s;
+}
+
+/* ---------- save what is on screen ---------- */
+async function save(p) {
+  const res = resultsSnapshot(p);
+  if (!res.nPoints) { alert('احسب النتائج الأول (زر «احسب») وبعدين احفظ العينة في السجل.'); return; }
+  const meta = captureMeta(p);
+  let code = meta.code;
+  if (!code) { code = nextCode(); const el = $('sampleNo' + p); if (el) el.value = code; meta.code = code; }
+  const now = new Date().toISOString();
+  const payload = { test: p, code: code, meta: meta, inputs: capturePanel(p), results: res, updatedAt: now };
+  let rec = _currentId ? _cache.find(r => r.id === _currentId) : null;
+  let updating = !!rec;
+  /* the code changed while a saved sample is open -> this is a NEW sample, never a silent overwrite */
+  if (rec && (rec.code || '') !== code) {
+    if (confirm('كود العينة اتغير من "' + (rec.code || '') + '" إلى "' + code + '".\n\nموافق = تحفظ كعينة جديدة في السجل.\nإلغاء = تعدّل العينة المفتوحة وتخلي كودها "' + code + '".')) {
+      rec = null; updating = false;
+    }
+  }
+  if (!rec) {
+    if (_cache.some(r => (r.code || '') === code && (r.test || '1557') === p) &&
+        !confirm('كود العينة "' + code + '" موجود بالفعل في السجل.\nتحفظ نسخة جديدة بنفس الكود؟')) return;
+    rec = { id: uid(), createdAt: now };
+  }
+  Object.assign(rec, payload);
+  await dbPut(rec);
+  _currentId = rec.id; _selectedId = rec.id;
+  const i = _cache.findIndex(r => r.id === rec.id);
+  if (i === -1) _cache.push(rec); else _cache[i] = rec;
+  sortCache(); refreshChip(); render();
+  toast((updating ? 'تم تحديث العينة ' : 'تم حفظ العينة ') + code + ' في السجل', true);
+}
+
+/* ---------- open a saved record in its tab ---------- */
+function applyRecord(rec) {
+  if (!rec) return;
+  const p = (rec.test === '698') ? '698' : '1557';
+  if (typeof locked !== 'undefined' && locked[p] && typeof toggleLock === 'function') toggleLock(p);
+  showTab(p);
+  applyPanelInputs(p, rec.inputs || {});
+  try { calcAll(p); } catch (e) { console.error(e); }
+  _currentId = rec.id; _selectedId = rec.id;
+  refreshChip(); render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('تم فتح العينة ' + (rec.code || ''), true);
+}
+
+/* ---------- new sample from the selected one ---------- */
+const KEEP_FIELDS = ['projectName', 'contractNo', 'clientName', 'consultantName', 'contractorName', 'projectLocation',
+  'boreholeNo', 'soilDescription', 'chainage', 'weather', 'ambientTemp', 'relativeHumidity', 'windCondition',
+  'moldDiameter', 'moldHeight', 'hammerWeight', 'dropHeight', 'numLayers', 'blowsPerLayer', 'sieveUsed',
+  'techName', 'checkedBy', 'approvedBy', 'soilClassification', 'remarks', 'aashtoClass', 'liquidLimit',
+  'plasticityIndex', 'naturalMoisture', 'percentRetained34in', 'percentPassingNo200', 'reqCompactionPct',
+  'specMoistMin', 'specMoistMax', 'sampleCondition', 'samplePrep', 'sieveAnalysisNote', 'compactionMethod',
+  'moldVol', 'moldEmptyWeight', 'moldEmptyWeightUnit', 'massUnit', 'densityUnit', 'gsValue', 'chartStyle', 'chartTheme',
+  'pcVal', 'gmVal', 'wcVal'];
+
+function newFromRecord(src, keepCode) {
+  const base = src || _cache.find(r => r.id === _selectedId) || _cache[0];
+  if (!base) { alert('لسه مفيش عينة محفوظة. املا بيانات المشروع والأوزان واحفظ أول عينة.'); return; }
+  const p = (base.test === '698') ? '698' : '1557';
+  if (typeof locked !== 'undefined' && locked[p] && typeof toggleLock === 'function') toggleLock(p);
+  showTab(p);
+  const inp = base.inputs || {};
+  resetAll(p);                        /* clean sheet: no stale numbers stay on screen */
+  KEEP_FIELDS.forEach(k => {
+    const id = k + p;
+    if (inp[id] !== undefined && $(id)) $(id).value = inp[id];
+  });
+  $('sampleNo' + p).value = keepCode ? (base.code || '') : nextCode();
+  $('testDate' + p).value = stamp();
+  _currentId = null;
+  try { calcAll(p); } catch (e) { console.error(e); }
+  refreshChip(); render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  toast('عينة جديدة ' + $('sampleNo' + p).value + ' — بيانات المشروع والقالب من العينة ' + (base.code || '') + '، أدخل الأوزان بس', true);
+}
+
+/* ---------- delete ---------- */
+async function remove(id) {
+  const r = _cache.find(x => x.id === id); if (!r) return;
+  if (!confirm('حذف العينة "' + (r.code || '') + '" نهائياً من السجل؟')) return;
+  await dbDelete(id);
+  _cache = _cache.filter(x => x.id !== id);
+  if (_currentId === id) _currentId = null;
+  if (_selectedId === id) _selectedId = null;
+  refreshChip(); render();
+  toast('تم حذف العينة ' + (r.code || ''), true);
+}
+
+/* ---------- list ---------- */
+function filteredList() {
+  const q = _q.trim().toLowerCase();
+  _filtered = q ? _cache.filter(r => haystack(r).indexOf(q) !== -1) : _cache.slice();
+  return _filtered;
+}
+function render() {
+  const body = $('log_tbody'); if (!body) return;
+  const list = filteredList();
+  const pages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  if (_page > pages) _page = pages;
+  const start = (_page - 1) * PAGE_SIZE;
+  const slice = list.slice(start, start + PAGE_SIZE);
+  if (!list.length) {
+    body.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#888;padding:24px">' +
+      (_cache.length ? L('مفيش عينة مطابقة للبحث', 'No sample matches the search') : L('السجل فاضي — احفظ أول عينة من تبويب الاختبار', 'Log is empty — save the first sample from a test tab')) + '</td></tr>';
+  } else {
+    body.innerHTML = slice.map(r => {
+      const m = r.meta || {}, res = r.results || {};
+      const sel = (r.id === _selectedId) ? ' class="log-row-sel"' : '';
+      const n = v => (v == null ? '—' : v.toFixed(3));
+      const n2 = v => (v == null ? '—' : v.toFixed(2));
+      return '<tr data-id="' + r.id + '"' + sel + ' onclick="SampleLog.select(\'' + r.id + '\')">' +
+        '<td data-l="' + L('كود العينة', 'Sample ID') + '"><b>' + esc(r.code || '—') + '</b></td>' +
+        '<td data-l="' + L('التاريخ', 'Date') + '">' + esc(m.testDate || (r.createdAt || '').slice(0, 10)) + '</td>' +
+        '<td data-l="' + L('العميل / المشروع', 'Client / Project') + '" class="log-cell-wide">' + esc(m.client || m.project || '—') +
+          (m.client && m.project ? '<div style="font-size:10px;color:#777">' + esc(m.project) + '</div>' : '') + '</td>' +
+        '<td data-l="' + L('النوع', 'Test') + '">' + testLabel(r.test) + '</td>' +
+        '<td data-l="' + L('MDD غير مصححة', 'MDD uncorrected') + '"><span dir="ltr">' + n(res.mddU) + '</span></td>' +
+        '<td data-l="' + L('OMC %', 'OMC %') + '"><span dir="ltr">' + n2(res.omcU) + '</span></td>' +
+        '<td data-l="' + L('MDD مصححة', 'MDD corrected') + '"><span dir="ltr">' + n(res.mddC) + '</span></td>' +
+        '<td data-l="' + L('نقاط', 'Points') + '">' + (res.nPoints || 0) + '</td>' +
+        '<td data-l="' + L('إجراءات', 'Actions') + '" class="log-actions">' +
+          '<button class="log-ibtn" title="' + L('معاينة', 'Preview') + '" onclick="event.stopPropagation();SampleLog.preview(\'' + r.id + '\')">👁</button>' +
+          '<button class="log-ibtn" title="' + L('فتح وتعديل', 'Open & edit') + '" onclick="event.stopPropagation();SampleLog.open(\'' + r.id + '\')">✏️</button>' +
+          '<button class="log-ibtn" title="' + L('تكرار كعينة جديدة', 'Duplicate as new') + '" onclick="event.stopPropagation();SampleLog.duplicate(\'' + r.id + '\')">⧉</button>' +
+          '<button class="log-ibtn log-ibtn-del" title="' + L('حذف', 'Delete') + '" onclick="event.stopPropagation();SampleLog.remove(\'' + r.id + '\')">🗑</button>' +
+        '</td></tr>';
+    }).join('');
+  }
+  const cnt = $('log_count');
+  if (cnt) cnt.textContent = (_q.trim() ? L('نتائج البحث: ' + list.length + ' من ', 'Search: ' + list.length + ' of ') : '') + _cache.length + L(' عينة', ' samples');
+  const pg = $('log_pager_info');
+  if (pg) pg.textContent = L('صفحة ' + _page + ' من ' + pages, 'Page ' + _page + ' of ' + pages);
+  const prev = $('log_prev'), next = $('log_next');
+  if (prev) prev.disabled = _page <= 1;
+  if (next) next.disabled = _page >= pages;
+  const selInfo = $('log_sel_info');
+  if (selInfo) {
+    const r = _cache.find(x => x.id === _selectedId);
+    selInfo.textContent = r ? (L('المحددة: ', 'Selected: ') + (r.code || '')) : L('مفيش عينة محددة', 'No sample selected');
+  }
+}
+function refreshChip() {
+  const r = _cache.find(x => x.id === _currentId);
+  document.querySelectorAll('.log-chip').forEach(el => {
+    if (r) {
+      el.textContent = L('العينة الحالية: ' + (r.code || '') + ' (' + testLabel(r.test) + ') — الحفظ هيحدّثها',
+                         'Current sample: ' + (r.code || '') + ' (' + testLabel(r.test) + ') — saving updates it');
+      el.classList.add('log-chip-on');
+    } else {
+      el.textContent = L('عينة جديدة — الحفظ هيضيفها للسجل', 'New sample — saving adds it to the log');
+      el.classList.remove('log-chip-on');
+    }
+  });
+}
+
+/* ---------- preview ---------- */
+function preview(id) {
+  const r = _cache.find(x => x.id === id); if (!r) return;
+  const m = r.meta || {}, res = r.results || {};
+  const kv = (k, v) => '<tr><th>' + k + '</th><td dir="ltr" style="text-align:right">' + esc(v || '—') + '</td></tr>';
+  const rows = (res.rows || []).map(x =>
+    '<tr><td>' + esc(x.trial) + '</td><td>' + esc(x.moist) + '</td><td>' + esc(x.wet) + '</td><td><b>' + esc(x.dry) + '</b></td></tr>').join('');
+  const html =
+    '<div class="lp-grid">' +
+      '<table class="lp-kv">' +
+        kv(L('كود العينة', 'Sample ID'), r.code) + kv(L('نوع الاختبار', 'Test'), 'ASTM ' + testLabel(r.test)) +
+        kv(L('العميل', 'Client'), m.client) + kv(L('المشروع', 'Project'), m.project) +
+        kv(L('الموقع', 'Location'), m.site) + kv(L('تاريخ الاختبار', 'Test date'), m.testDate) +
+        kv(L('تاريخ الاستلام', 'Received'), m.sampleDate) + kv(L('الفني', 'Technician'), m.technician) +
+        kv(L('الطريقة', 'Method'), m.method) + kv(L('القالب', 'Mold'), m.moldVol) +
+      '</table>' +
+      '<table class="lp-kv">' +
+        kv(L('MDD غير مصححة', 'MDD uncorrected'), res.mddU == null ? '—' : res.mddU.toFixed(3) + ' ' + (res.unit || '')) +
+        kv(L('OMC غير مصححة', 'OMC uncorrected'), res.omcU == null ? '—' : res.omcU.toFixed(2) + ' %') +
+        kv(L('MDD مصححة (D4718)', 'MDD corrected (D4718)'), res.mddC == null ? '—' : res.mddC.toFixed(3) + ' ' + (res.unit || '')) +
+        kv(L('OMC مصححة (D4718)', 'OMC corrected (D4718)'), res.omcC == null ? '—' : res.omcC.toFixed(2) + ' %') +
+        kv(L('عدد النقاط', 'Points'), res.nPoints) +
+      '</table>' +
+    '</div>' +
+    '<div style="max-height:36vh;overflow:auto;border:1px solid #ddd;border-radius:6px">' +
+      '<table class="lp-tbl"><thead><tr><th>' + L('المحاولة', 'Trial') + '</th><th>' + L('الرطوبة %', 'Moisture %') +
+      '</th><th>' + L('الكثافة الرطبة', 'Wet density') + '</th><th>' + L('الكثافة الجافة', 'Dry density') + '</th></tr></thead><tbody>' +
+      rows + '</tbody></table></div>' +
+    '<div class="lp-foot">' + L('محفوظة: ', 'Saved: ') + esc((r.createdAt || '').slice(0, 16).replace('T', ' ')) +
+      ' — ' + L('آخر تحديث: ', 'Last update: ') + esc((r.updatedAt || '').slice(0, 16).replace('T', ' ')) + '</div>';
+  $('log_preview_title').textContent = L('معاينة العينة ', 'Sample preview ') + (r.code || '');
+  $('log_preview_body').innerHTML = html;
+  $('log_preview_actions').innerHTML =
+    '<button class="log-primary" onclick="SampleLog.open(\'' + r.id + '\');SampleLog.closePreview()">' + L('فتح وتعديل', 'Open & edit') + '</button>' +
+    '<button class="log-secondary" onclick="SampleLog.duplicate(\'' + r.id + '\');SampleLog.closePreview()">' + L('تكرار كعينة جديدة', 'Duplicate as new') + '</button>' +
+    '<button class="log-secondary" onclick="SampleLog.closePreview()">' + L('إغلاق', 'Close') + '</button>';
+  $('log_preview').style.display = 'flex';
+}
+function closePreview() { const m = $('log_preview'); if (m) m.style.display = 'none'; }
+
+/* ---------- export ---------- */
+function download(blob, name) {
+  const url = URL.createObjectURL(blob), a = document.createElement('a');
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+function plain(rec) { const o = {}; Object.keys(rec).forEach(k => { if (k !== '_s') o[k] = rec[k]; }); return o; }
+function exportJSON() {
+  if (!_cache.length) { alert(L('السجل فاضي — مفيش حاجة تتصدّر', 'Log is empty')); return; }
+  const data = { app: 'Proctor D1557/D698 — Sample Log', version: 1, exportedAt: new Date().toISOString(), count: _cache.length, samples: _cache.map(plain) };
+  download(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }), 'Proctor_SampleLog_' + stampFull() + '.json');
+  toast(L('تم تصدير ' + _cache.length + ' عينة (JSON)', 'Exported ' + _cache.length + ' samples (JSON)'), true);
+}
+function summaryRow(r) {
+  const m = r.meta || {}, res = r.results || {};
+  return {
+    code: r.code || '', test: testLabel(r.test), client: m.client || '', project: m.project || '',
+    site: m.site || '', sampleDate: m.sampleDate || '', testDate: m.testDate || '', technician: m.technician || '',
+    method: m.method || '', moldVol: m.moldVol || '', points: res.nPoints || 0,
+    mddU: res.mddU == null ? '' : res.mddU, omcU: res.omcU == null ? '' : res.omcU,
+    mddC: res.mddC == null ? '' : res.mddC, omcC: res.omcC == null ? '' : res.omcC, unit: res.unit || ''
+  };
+}
+async function exportExcel() {
+  if (!_cache.length) { alert(L('السجل فاضي — مفيش حاجة تتصدّر', 'Log is empty')); return; }
+  if (typeof ExcelJS === 'undefined') { exportCSV(); return; }
+  const wb = new ExcelJS.Workbook();
+  const ws = wb.addWorksheet(L('سجل العينات', 'Sample Log'), { views: [{ rightToLeft: true }] });
+  ws.columns = [
+    { header: L('كود العينة', 'Sample ID'), key: 'code', width: 14 },
+    { header: L('النوع', 'Test'), key: 'test', width: 10 },
+    { header: L('العميل', 'Client'), key: 'client', width: 20 },
+    { header: L('المشروع', 'Project'), key: 'project', width: 20 },
+    { header: L('الموقع', 'Location'), key: 'site', width: 16 },
+    { header: L('تاريخ الاستلام', 'Received'), key: 'sampleDate', width: 14 },
+    { header: L('تاريخ الاختبار', 'Test date'), key: 'testDate', width: 14 },
+    { header: L('الفني', 'Technician'), key: 'technician', width: 16 },
+    { header: L('الطريقة', 'Method'), key: 'method', width: 10 },
+    { header: L('حجم القالب', 'Mold vol'), key: 'moldVol', width: 11 },
+    { header: L('نقاط', 'Points'), key: 'points', width: 8 },
+    { header: L('MDD غير مصححة', 'MDD uncorr.'), key: 'mddU', width: 14 },
+    { header: L('OMC %', 'OMC %'), key: 'omcU', width: 10 },
+    { header: L('MDD مصححة', 'MDD corr.'), key: 'mddC', width: 13 },
+    { header: L('OMC مصححة %', 'OMC corr. %'), key: 'omcC', width: 13 },
+    { header: L('الوحدة', 'Unit'), key: 'unit', width: 9 }
+  ];
+  ws.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+  ws.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF14213D' } };
+  _cache.forEach(r => ws.addRow(summaryRow(r)));
+
+  const gs = wb.addWorksheet(L('نقاط المنحنى', 'Curve points'), { views: [{ rightToLeft: true }] });
+  gs.columns = [
+    { header: L('كود العينة', 'Sample ID'), key: 'code', width: 14 },
+    { header: L('المحاولة', 'Trial'), key: 'trial', width: 10 },
+    { header: L('الرطوبة %', 'Moisture %'), key: 'moist', width: 12 },
+    { header: L('الكثافة الرطبة', 'Wet density'), key: 'wet', width: 14 },
+    { header: L('الكثافة الجافة', 'Dry density'), key: 'dry', width: 14 }
+  ];
+  gs.getRow(1).font = { bold: true, color: { argb: 'FFFFFFFF' } };
+  gs.getRow(1).fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF1F8A5F' } };
+  _cache.forEach(r => (r.results && r.results.rows ? r.results.rows : []).forEach(x =>
+    gs.addRow({ code: r.code || '', trial: x.trial || '', moist: x.moist || '', wet: x.wet || '', dry: x.dry || '' })));
+
+  const buf = await wb.xlsx.writeBuffer();
+  download(new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), 'Proctor_SampleLog_' + stampFull() + '.xlsx');
+  toast(L('تم تصدير ' + _cache.length + ' عينة (Excel)', 'Exported ' + _cache.length + ' samples (Excel)'), true);
+}
+function exportCSV() {
+  if (!_cache.length) { alert(L('السجل فاضي — مفيش حاجة تتصدّر', 'Log is empty')); return; }
+  const cols = ['code', 'test', 'client', 'project', 'site', 'sampleDate', 'testDate', 'technician', 'method', 'moldVol', 'points', 'mddU', 'omcU', 'mddC', 'omcC', 'unit'];
+  const head = [L('كود العينة', 'Sample ID'), L('النوع', 'Test'), L('العميل', 'Client'), L('المشروع', 'Project'), L('الموقع', 'Location'),
+    L('تاريخ الاستلام', 'Received'), L('تاريخ الاختبار', 'Test date'), L('الفني', 'Technician'), L('الطريقة', 'Method'),
+    L('حجم القالب', 'Mold vol'), L('نقاط', 'Points'), L('MDD غير مصححة', 'MDD uncorr.'), L('OMC %', 'OMC %'),
+    L('MDD مصححة', 'MDD corr.'), L('OMC مصححة %', 'OMC corr. %'), L('الوحدة', 'Unit')];
+  const cell = v => { const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const lines = [head.map(cell).join(',')];
+  _cache.forEach(r => { const o = summaryRow(r); lines.push(cols.map(c => cell(o[c])).join(',')); });
+  download(new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), 'Proctor_SampleLog_' + stampFull() + '.csv');
+  toast(L('تم تصدير ' + _cache.length + ' عينة (CSV)', 'Exported ' + _cache.length + ' samples (CSV)'), true);
+}
+
+/* ---------- import ---------- */
+let _pendingImport = null;
+function importFile(ev) {
+  const f = ev.target.files && ev.target.files[0]; if (!f) return;
+  const rd = new FileReader();
+  rd.onload = e => {
+    try {
+      const d = JSON.parse(e.target.result);
+      const list = Array.isArray(d) ? d : (d.samples || []);
+      if (!Array.isArray(list) || !list.length) throw new Error(L('الملف مفيهوش عينات', 'No samples in file'));
+      _pendingImport = list.map(r => Object.assign({}, r, { id: r.id || uid() }));
+      const info = $('log_import_info');
+      if (info) info.textContent = L('الملف فيه ' + _pendingImport.length + ' عينة، والسجل الحالي فيه ' + _cache.length + ' عينة.',
+        'File has ' + _pendingImport.length + ' samples; current log has ' + _cache.length + '.');
+      $('log_import').style.display = 'flex';
+    } catch (err) { alert(L('ملف غير صالح: ', 'Invalid file: ') + err.message); }
+    ev.target.value = '';
+  };
+  rd.readAsText(f);
+}
+async function importMerge() {
+  if (!_pendingImport) return;
+  await dbPutMany(_pendingImport);
+  const map = {}; _cache.forEach(r => { map[r.id] = r; });
+  _pendingImport.forEach(r => { map[r.id] = r; });
+  _cache = Object.keys(map).map(k => map[k]);
+  _pendingImport = null; $('log_import').style.display = 'none';
+  sortCache(); render(); refreshChip();
+  toast(L('تم دمج العينات — السجل فيه ' + _cache.length + ' عينة', 'Merged — log now has ' + _cache.length + ' samples'), true);
+}
+async function importReplace() {
+  if (!_pendingImport) return;
+  if (!confirm(L('استبدال كل السجل الحالي (' + _cache.length + ' عينة) بالملف المستورد؟', 'Replace the whole log (' + _cache.length + ' samples)?'))) return;
+  await dbClear(); await dbPutMany(_pendingImport);
+  _cache = _pendingImport.slice(); _pendingImport = null;
+  _currentId = null; _selectedId = null;
+  $('log_import').style.display = 'none';
+  sortCache(); render(); refreshChip();
+  toast(L('تم استبدال السجل بـ ' + _cache.length + ' عينة', 'Log replaced with ' + _cache.length + ' samples'), true);
+}
+
+/* ---------- init ---------- */
+async function init() {
+  _db = await dbOpen();
+  const t0 = performance.now();
+  _cache = await dbAll();
+  window._logLoadMs = +(performance.now() - t0).toFixed(0);
+  _cache.forEach(r => { delete r._s; });
+  sortCache(); render(); refreshChip();
+  const s = $('log_search');
+  if (s) {
+    let t = null;
+    s.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { _q = s.value; _page = 1; render(); }, 120); });
+  }
+  const so = $('log_sort');
+  if (so) so.addEventListener('change', () => { _sort = so.value; sortCache(); _page = 1; render(); });
+  const fi = $('log_import_file');
+  if (fi) fi.addEventListener('change', importFile);
+}
+
+window.SampleLog = {
+  save: save,
+  open: id => { const r = _cache.find(x => x.id === id); if (r) applyRecord(r); },
+  duplicate: id => { const r = _cache.find(x => x.id === id); if (r) newFromRecord(r, false); },
+  remove: remove,
+  preview: preview,
+  closePreview: closePreview,
+  newSample: () => newFromRecord(_cache.find(x => x.id === _selectedId) || _cache[0], false),
+  newEmpty: () => {
+    _currentId = null;
+    const p = $('panel-698') && $('panel-698').classList.contains('active') ? '698' : '1557';
+    const el = $('sampleNo' + p); if (el) el.value = nextCode();
+    refreshChip(); toast(L('عينة جديدة — املأ بيانات المشروع والأوزان', 'New sample — fill project data and weights'), true);
+  },
+  select: id => { _selectedId = id; render(); },
+  page: n => { _page = n; render(); },
+  prev: () => { _page = Math.max(1, _page - 1); render(); },
+  next: () => { _page = _page + 1; render(); },
+  exportJSON, exportExcel, exportCSV,
+  importMerge, importReplace,
+  cancelImport: () => { _pendingImport = null; $('log_import').style.display = 'none'; },
+  render: render,
+  refreshChip: refreshChip,
+  _cache: () => _cache,
+  _bulk: async (n) => {   /* used by the speed test only */
+    const now = Date.now(); const list = [];
+    for (let i = 0; i < n; i++) list.push({
+      id: uid() + '_' + i, test: (i % 7 === 0) ? '698' : '1557',
+      code: 'S-' + String(i + 1).padStart(4, '0'),
+      meta: { test: '1557', code: 'S-' + (i + 1), client: 'Demo Client ' + (i % 40), project: 'Demo Project ' + (i % 17), site: 'Jeddah', testDate: '2026-12-' + pad((i % 28) + 1), technician: 'Tech ' + (i % 5), method: 'C', moldVol: '2124' },
+      inputs: {}, results: { mddU: +(2.1 + (i % 20) / 100).toFixed(3), omcU: +(8 + (i % 9) / 2).toFixed(2), mddC: null, omcC: null, unit: 'g/cm³', nPoints: 5, points: [], rows: [] },
+      createdAt: new Date(now - 86400000 - i * 60000).toISOString(),
+      updatedAt: new Date(now - 86400000 - i * 60000).toISOString()
+    });
+    await dbPutMany(list);
+    const map = {}; _cache.forEach(r => { map[r.id] = r; });
+    list.forEach(r => { map[r.id] = r; });
+    _cache = Object.keys(map).map(k => map[k]);
+    sortCache(); render();
+    return list.length;
+  }
+};
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+})();
+
 </script>
 </body>
 </html>
